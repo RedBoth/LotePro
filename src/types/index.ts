@@ -39,3 +39,17 @@ export interface Actividad {
 }
 
 export type DatosActividad = Omit<Actividad, "id" | "campoId" | "loteId" | "createdAt">;
+
+export interface Recordatorio {
+  id: string;
+  titulo: string;
+  fecha: Timestamp;
+  hecho: boolean;
+  campoId?: string;
+  loteId?: string;
+  nota?: string;
+  createdAt: Timestamp;
+}
+
+export type DatosRecordatorio = Omit<Recordatorio, "id" | "hecho" | "createdAt">;
+export type RecordatorioDeActividad = Pick<Recordatorio, "titulo" | "fecha">;

@@ -21,3 +21,25 @@ export const formatearFecha = (t: Timestamp) =>
     month: "2-digit",
     year: "numeric",
   });
+
+export function diasDesdeHoyInput(dias: number) {
+  const d = new Date();
+  d.setDate(d.getDate() + dias);
+  return aInputFecha(d);
+}
+
+export function diasHasta(t: Timestamp) {
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+  const f = t.toDate();
+  f.setHours(0, 0, 0, 0);
+  return Math.round((f.getTime() - hoy.getTime()) / 86_400_000);
+}
+
+export function etiquetaRelativa(t: Timestamp) {
+  const d = diasHasta(t);
+  if (d === 0) return "Hoy";
+  if (d === 1) return "Mañana";
+  if (d === -1) return "Ayer";
+  return d > 0 ? `En ${d} días` : `Hace ${-d} días`;
+}

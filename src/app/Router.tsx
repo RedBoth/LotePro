@@ -4,6 +4,7 @@ import { RegisterPage } from "../features/auth/components/RegisterPage";
 import { CamposPage } from "../features/campos/components/CamposPage";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { AppLayout } from "./AppLayout";
+import { InicioPage } from "../features/inicio/components/InicioPage";
 
 export function Router() {
   return (
@@ -13,7 +14,8 @@ export function Router() {
         <Route path="/registro" element={<RegisterPage />} />
         <Route element={<ProtectedRoute />}>
           <Route element={<AppLayout />}>
-            <Route path="/" element={<CamposPage />} />
+            <Route path="/" element={<InicioPage />} />
+            <Route path="/campos" element={<CamposPage />} />
           </Route>
         </Route>
       </Routes>

@@ -2,6 +2,7 @@ import { deleteDoc, doc, serverTimestamp, setDoc } from "firebase/firestore";
 import { db } from "../../lib/firebase";
 import { lotesCol } from "../../lib/firestore";
 import { eliminarActividadesDe } from "../actividades/api";
+import { eliminarRecordatoriosDe } from "../recordatorios/api";
 
 export interface NuevoLote {
   nombre: string;
@@ -19,5 +20,6 @@ export function crearLote(uid: string, campoId: string, datos: NuevoLote) {
 
 export async function eliminarLote(uid: string, campoId: string, loteId: string) {
   await eliminarActividadesDe(uid, "loteId", loteId);
+  await eliminarRecordatoriosDe(uid, "loteId", loteId);
   await deleteDoc(doc(db, "users", uid, "campos", campoId, "lotes", loteId));
 }

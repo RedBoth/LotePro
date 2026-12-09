@@ -26,3 +26,6 @@ export async function borrarEnTandas(refs: DocumentReference[]) {
     await batch.commit();
   }
 }
+
+export const recordatoriosCol = (uid: string) =>
+  collection(db, "users", uid, "recordatorios");

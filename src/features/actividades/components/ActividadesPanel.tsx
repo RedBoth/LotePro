@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Select } from "../../../components/ui/Select";
 import { formatearFecha } from "../../../lib/fechas";
-import { TIPOS_ACTIVIDAD, type Actividad, type Campo, type DatosActividad, type Lote, type TipoActividad } from "../../../types";
+import { TIPOS_ACTIVIDAD, type Actividad, type Campo, type DatosActividad, type Lote, type TipoActividad, type RecordatorioDeActividad } from "../../../types";
 import { actualizarActividad, crearActividad, eliminarActividad } from "../api";
 import { COLORES, ETIQUETAS } from "../constants";
 import { useActividades } from "../hooks/useActividades";
 import { ActividadForm } from "./ActividadForm";
 import { exportarHistorialPDF } from "../pdf";
+import { crearRecordatorio } from "../../recordatorios/api";
 
 interface Props {
   uid: string;
@@ -22,9 +23,16 @@ export function ActividadesPanel({ uid, campo, lote }: Props) {
 
   const visibles = filtro === "todas" ? actividades : actividades.filter((a) => a.tipo === filtro);
 
-  const handleCrear = (datos: DatosActividad) => {
+  const handleCrear = (datos: DatosActividad, recordatorio?: RecordatorioDeActividad) => {
     setError("");
-    crearActividad(uid, campo.id, lote.id, datos).catch(() => setError("No se pudo guardar la actividad."));
+    crearActividad(uid, campo.id, lote.id, datos).catch(() =>
+      setError("No se pudo guardar la actividad."),
+    );
+    if (recordatorio) {
+      crearRecordatorio(uid, { ...recordatorio, campoId: campo.id, loteId: lote.id }).catch(() =>
+        setError("No se pudo guardar el recordatorio."),
+      );
+    }
   };
 
   const handleActualizar = (id: string, datos: DatosActividad) => {
