@@ -1,8 +1,9 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { LoginPage } from "../features/auth/components/LoginPage";
 import { RegisterPage } from "../features/auth/components/RegisterPage";
+import { CamposPage } from "../features/campos/components/CamposPage";
 import { ProtectedRoute } from "./ProtectedRoute";
-import { HomePage } from "./HomePage";
+import { AppLayout } from "./AppLayout";
 
 export function Router() {
   return (
@@ -11,7 +12,9 @@ export function Router() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/registro" element={<RegisterPage />} />
         <Route element={<ProtectedRoute />}>
-          <Route path="/" element={<HomePage />} />
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<CamposPage />} />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>

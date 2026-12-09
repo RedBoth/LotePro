@@ -17,8 +17,8 @@ const app = initializeApp({
 
 export const auth = getAuth(app);
 
-// Caché local persistente: la app sigue funcionando sin señal
 export const db = initializeFirestore(app, {
+  ignoreUndefinedProperties: true,
   localCache: persistentLocalCache({
     tabManager: persistentMultipleTabManager(),
   }),
