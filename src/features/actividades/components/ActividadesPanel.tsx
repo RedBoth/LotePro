@@ -6,6 +6,7 @@ import { actualizarActividad, crearActividad, eliminarActividad } from "../api";
 import { COLORES, ETIQUETAS } from "../constants";
 import { useActividades } from "../hooks/useActividades";
 import { ActividadForm } from "./ActividadForm";
+import { exportarHistorialPDF } from "../pdf";
 
 interface Props {
   uid: string;
@@ -37,9 +38,33 @@ export function ActividadesPanel({ uid, campo, lote }: Props) {
     eliminarActividad(uid, a.id).catch(() => setError("No se pudo eliminar la actividad."));
   };
 
+  const handleExportar = async () => {
+    setError("");
+    try {
+      await exportarHistorialPDF({
+        campo,
+        lote,
+        actividades: visibles,
+        filtro: filtro === "todas" ? undefined : ETIQUETAS[filtro],
+      });
+    } catch (err) {
+      console.error(err);
+      setError("No se pudo generar el PDF.");
+    }
+  };
+
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-      <h2 className="mb-4 text-lg font-semibold">Actividades de "{lote.nombre}"</h2>
+      <div className="mb-4 flex items-center justify-between gap-2">
+        <h2 className="text-lg font-semibold">Actividades de "{lote.nombre}"</h2>
+        <button
+          onClick={handleExportar}
+          disabled={visibles.length === 0}
+          className="rounded-lg border border-slate-300 px-3 py-1 text-sm hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Exportar PDF
+        </button>
+      </div>
 
       {error && <p className="mb-3 rounded bg-red-100 p-2 text-sm text-red-700">{error}</p>}
 
