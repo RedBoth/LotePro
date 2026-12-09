@@ -37,3 +37,5 @@ export interface Actividad {
   notas?: string;
   createdAt: Timestamp;
 }
+
+export type DatosActividad = Omit<Actividad, "id" | "campoId" | "loteId" | "createdAt">;

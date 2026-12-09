@@ -1,6 +1,7 @@
-import { doc, getDocs, serverTimestamp, setDoc, writeBatch } from "firebase/firestore";
+import { doc, getDocs, serverTimestamp, setDoc } from "firebase/firestore";
 import { db } from "../../lib/firebase";
-import { camposCol, lotesCol } from "../../lib/firestore";
+import { borrarEnTandas, camposCol, lotesCol } from "../../lib/firestore";
+import { eliminarActividadesDe } from "../actividades/api";
 
 export function crearCampo(uid: string, nombre: string) {
   return setDoc(doc(camposCol(uid)), {
@@ -10,9 +11,10 @@ export function crearCampo(uid: string, nombre: string) {
 }
 
 export async function eliminarCampo(uid: string, campoId: string) {
+  await eliminarActividadesDe(uid, "campoId", campoId);
   const lotes = await getDocs(lotesCol(uid, campoId));
-  const batch = writeBatch(db);
-  lotes.forEach((lote) => batch.delete(lote.ref));
-  batch.delete(doc(db, "users", uid, "campos", campoId));
-  await batch.commit();
+  await borrarEnTandas([
+    ...lotes.docs.map((l) => l.ref),
+    doc(db, "users", uid, "campos", campoId),
+  ]);
 }
