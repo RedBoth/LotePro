@@ -3,7 +3,7 @@ import { LoginPage } from "../features/auth/components/LoginPage";
 import { RegisterPage } from "../features/auth/components/RegisterPage";
 import { CamposPage } from "../features/campos/components/CamposPage";
 import { ProtectedRoute } from "./ProtectedRoute";
-import { AppLayout } from "./AppLayout";
+import AppLayout from "./AppLayout";
 import { InicioPage } from "../features/inicio/components/InicioPage";
 
 export function Router() {

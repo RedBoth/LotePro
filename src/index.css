@@ -3,4 +3,10 @@
 @theme {
   --color-primary: #4D7C0F;
   --color-secondary: #176635;
+  --color-side: #14301F;
+  --color-side-hover: #1D422B;
+  --color-side-line: #254B33;
+  --color-side-muted: #A8C3B0;
+  --color-lime: #A3E635;
+  --color-on-lime: #14301F;
 }
